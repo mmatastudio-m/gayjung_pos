@@ -2544,6 +2544,7 @@ const SAUCES = [
   {id:'mayo',name:'ซีฟู้ดมาโย'},{id:'kaprao',name:'กะเพรา'},{id:'xo',name:'XO'}
 ];
 const OPT = {
+  evup:{label:'อัพฟราย',type:'check',choices:[{id:'evup',name:'อัพฟราย',price:20}]},
   size:{label:'ขนาด',type:'check',choices:[{id:'L',name:'อัปไซส์ L',price:20}]},
   rain:{label:'ท็อปปิ้ง',type:'check',choices:[{id:'rain',name:'ฝนชีสล้น',price:39}]},
   pop:{label:'เพิ่ม',type:'check',choices:[{id:'pop',name:'เพิ่มไก่ป๊อป',price:25}]},
@@ -2559,8 +2560,8 @@ const CATS = [
 ];
 const MENU = [
   {id:'ev_td',cat:'event',name:'เทนเดอร์ 5 ชิ้น',sub:'ราดชีสเยิ้ม + ซอสมะเขือเทศ',price:99,img:'E1',tag:'งาน',opts:[]},
-  {id:'ev_cf',cat:'event',name:'ฟรายราดซอส',sub:'ราดชีสเยิ้ม + ซอสมะเขือเทศ',price:69,img:'E2',tag:'งาน',opts:[]},
-  {id:'ev_fc',cat:'event',name:'ฟรายโปะไก่',sub:'ไก่หั่นเต็มกล่อง ราดชีส + ซอส',price:99,img:'E3',tag:'ใหม่!',opts:[]},
+  {id:'ev_cf',cat:'event',name:'ฟรายราดซอส',sub:'ราดชีสเยิ้ม + ซอสมะเขือเทศ',price:69,img:'E2',tag:'งาน',opts:['evup']},
+  {id:'ev_fc',cat:'event',name:'ฟรายโปะไก่',sub:'ไก่หั่นเต็มกล่อง ราดชีส + ซอส',price:99,img:'E3',tag:'ใหม่!',opts:['evup']},
   {id:'na',cat:'fries',hot:1,name:'นาโช่ฟราย',sub:'ไก่ทอดเทนเดอร์ · ชีส+XO · ผักสด',price:99,img:'NA',tag:'แนะนำ',opts:['size','rain']},
   {id:'cb',cat:'fries',hot:1,name:'ชีสล้นเบิร์นไฟ',sub:'ไก่ · ฟราย · ชีสขูด · เบคอน',price:99,img:'CB',tag:'ขายดี',opts:['size','rain']},
   {id:'cf',cat:'fries',name:'ฟรายราดซอส',sub:'ซอส 1 รส หรือมิกซ์ 2 รส',price:59,img:'CF',opts:['sauce1','size','rain']},
