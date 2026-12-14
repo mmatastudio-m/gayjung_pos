@@ -189,7 +189,7 @@ header{display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:
       <a href="#sell" id="v-sell">ขาย</a>
       <a href="#orders" id="v-orders">ออเดอร์วันนี้</a>
     </nav>
-    <div class="hstat"><span id="hh" class="pill hh" hidden>Happy Hour · แถมดิป 1</span><span id="sync" class="pill off">ยังไม่เชื่อมระบบ</span><span class="clock num" id="clock"></span></div>
+    <div class="hstat"><span id="hh" class="pill hh" hidden>Happy Hour · แถมดิป 1</span><span id="sync" class="pill off">ยังไม่เชื่อมระบบ</span><span class="clock num" id="clock"></span><button id="fsBtn" class="pill" style="background:#2a2230;color:#fff;border:1px solid #352B37" aria-label="เต็มจอ">⛶ เต็มจอ</button></div>
   </header>
 
   <section class="sell" id="sell">
@@ -600,4 +600,11 @@ renderCats(); renderGrid(); renderCart(); route(); tick();
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 </script>
 
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body></html>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script><script>(function(){const d=document,b=d.getElementById('fsBtn');
+const can=!!(d.documentElement.requestFullscreen);
+const inFs=()=>!!d.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches;
+const upd=()=>{b.hidden=!can||inFs();};
+const go=()=>{if(can&&!d.fullscreenElement)d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});};
+b.addEventListener('click',go);d.addEventListener('fullscreenchange',upd);
+if(matchMedia('(display-mode: standalone)').matches)d.addEventListener('pointerdown',go,{once:true});
+upd();})();</script></body></html>
