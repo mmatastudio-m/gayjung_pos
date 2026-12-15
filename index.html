@@ -184,7 +184,7 @@ header{display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:
 
 <div class="app">
   <header>
-    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village</small></div></div>
+    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village · v12</small></div></div>
     <nav class="views">
       <a href="#sell" id="v-sell">ขาย</a>
       <a href="#orders" id="v-orders">ออเดอร์วันนี้</a>
@@ -2806,11 +2806,11 @@ async function receiptPNG(o){
   try{ await document.fonts.load('700 40px Kanit'); await document.fonts.load('400 22px Kanit'); }catch(e){}
   const W=576, pad=24, rows=[];
   o.items.forEach(i=>{ rows.push(['item',i]); i.opts.forEach(x=>rows.push(['opt',x])); });
-  const H= 430 + rows.length*34 + 210;
+  const H= 470 + rows.length*34 + 210;
   const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
   g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.fillStyle='#000'; g.textBaseline='top';
   let y=pad;
-  const lg=$('#logo'); if(lg.complete && lg.naturalWidth){ const h=190, w=Math.round(lg.naturalWidth*h/lg.naturalHeight), t=document.createElement('canvas'); t.width=w; t.height=h; const tg=t.getContext('2d'); tg.fillStyle='#fff'; tg.fillRect(0,0,w,h); tg.drawImage(lg,0,0,w,h);
+  const lg=$('#logo'); if(lg.complete && lg.naturalWidth){ const h=230, w=Math.round(lg.naturalWidth*h/lg.naturalHeight), t=document.createElement('canvas'); t.width=w; t.height=h; const tg=t.getContext('2d'); tg.fillStyle='#fff'; tg.fillRect(0,0,w,h); tg.drawImage(lg,0,0,w,h);
     const id=tg.getImageData(0,0,w,h), d=id.data; for(let i=0;i<d.length;i+=4){ const v=Math.max(d[i],d[i+1],d[i+2])<110?0:255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; } tg.putImageData(id,0,0); g.drawImage(t,Math.round((W-w)/2),y); y+=h+6; }
   g.textAlign='center'; g.font='700 34px Kanit'; g.fillText('GAYJUNG!',W/2,y); y+=44;
   g.font='400 20px Kanit'; g.fillText('U-Village · มธ. รังสิต',W/2,y); y+=34;
@@ -2928,7 +2928,7 @@ renderCats(); renderGrid(); renderCart(); route(); tick();
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 </script>
 
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script><script>(function(){const d=document,b=d.getElementById('fsBtn');
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));}</script><script>(function(){const d=document,b=d.getElementById('fsBtn');
 const can=!!(d.documentElement.requestFullscreen);
 const inFs=()=>!!d.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches;
 const upd=()=>{b.hidden=!can||inFs();};
