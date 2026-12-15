@@ -184,7 +184,7 @@ header{display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:
 
 <div class="app">
   <header>
-    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village · v13</small></div></div>
+    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village · v14</small></div></div>
     <nav class="views">
       <a href="#sell" id="v-sell">ขาย</a>
       <a href="#orders" id="v-orders">ออเดอร์วันนี้</a>
@@ -2544,8 +2544,13 @@ const SAUCES = [
   {id:'mayo',name:'ซีฟู้ดมาโย'},{id:'kaprao',name:'กะเพรา'},{id:'xo',name:'XO'}
 ];
 const OPT = {
+  fchk:{label:'เพิ่มไก่ไหม',type:'check',choices:[{id:'chk',name:'เพิ่มไก่หั่น',price:40}]},
+  veg:{label:'ผักสด (หอมแดง · มะเขือเทศ · พริกดอง)',type:'check',choices:[{id:'veg',name:'เพิ่มผักสด',price:10}]},
+  sauce3:{label:'ซอส (มิกซ์ได้สูงสุด 3 รส)',type:'upto',max:3,choices:SAUCES},
+  ricesauce:{label:'ซอสราดข้าว',type:'one',choices:[{id:'kaprao',name:'ซอสกะเพรา'},{id:'spicy_r',name:'ซอสสไปซี่'},{id:'xo',name:'XO'},{id:'cheese',name:'ชีส'}]},
+  xchk:{label:'เพิ่มไก่',type:'check',choices:[{id:'xchk',name:'เพิ่มไก่',price:30}]},
   evup:{label:'อัพฟราย',type:'check',choices:[{id:'evup',name:'อัพฟราย',price:20}]},
-  size:{label:'ขนาด',type:'check',choices:[{id:'L',name:'อัปไซส์ L',price:20}]},
+  size:{label:'อัพไซส์ฟราย',type:'check',choices:[{id:'L',name:'อัพไซส์ฟราย',price:20}]},
   rain:{label:'ท็อปปิ้ง',type:'check',choices:[{id:'rain',name:'ฝนชีสล้น',price:39}]},
   pop:{label:'เพิ่ม',type:'check',choices:[{id:'pop',name:'เพิ่มไก่ป๊อป',price:25}]},
   sauce1:{label:'ซอสราด (มิกซ์ได้ 2 รส)',type:'upto',max:2,choices:SAUCES},
@@ -2555,30 +2560,23 @@ const OPT = {
   rice:{label:'ข้าว',type:'one',choices:[{id:'kr',name:'ข้าวไก่กะเพรา'},{id:'rc',name:'ข้าวไก่สไปซี่'}]},
 };
 const CATS = [
-  {id:'hot',name:'แนะนำ'},{id:'event',name:'เมนูออกงานชั่วคราว'},{id:'fries',name:'ฟรายโหลด & ไก่'},{id:'rice',name:'ข้าว'},
-  {id:'set',name:'ชุด & PARTY BOX'},{id:'dip',name:'ดิปซอส'},{id:'drink',name:'เครื่องดื่ม'}
+  {id:'hot',name:'แนะนำ'},{id:'event',name:'เมนูออกงานชั่วคราว'},{id:'fries',name:'ฟรายโหลด'},{id:'rice',name:'ข้าวหน้าไก่'},
+  {id:'chicken',name:'ไก่ทอด'},{id:'dip',name:'ดิปซอส'},{id:'drink',name:'เครื่องดื่ม'}
 ];
 const MENU = [
   {id:'ev_td',cat:'event',name:'เทนเดอร์ 5 ชิ้น',sub:'ราดชีสเยิ้ม + ซอสมะเขือเทศ',price:99,img:'E1',tag:'งาน',opts:[]},
   {id:'ev_cf',cat:'event',name:'ฟรายราดซอส',sub:'ราดชีสเยิ้ม + ซอสมะเขือเทศ',price:69,img:'E2',tag:'งาน',opts:['evup']},
   {id:'ev_fc',cat:'event',name:'ฟรายโปะไก่',sub:'ไก่หั่นเต็มกล่อง ราดชีส + ซอส',price:99,img:'E3',tag:'ใหม่!',opts:['evup']},
-  {id:'na',cat:'fries',hot:1,name:'นาโช่ฟราย',sub:'ไก่ทอด · ชีส+XO · มะเขือเทศ หอมแดง พริกดอง',price:99,img:'NA',tag:'แนะนำ',opts:['size','rain']},
-  {id:'cb',cat:'fries',hot:1,name:'ชีสล้นเบิร์นไฟ',sub:'ไก่จุกๆ · ฟราย · ชีสขูด · ซอสชีส',price:99,img:'CB',tag:'ขายดี',opts:['size','rain']},
-  {id:'cf',cat:'fries',name:'ฟรายราดซอส',sub:'ซอส 1 รส หรือมิกซ์ 2 รส',price:59,img:'CF',opts:['sauce1','size','rain']},
-  {id:'td',cat:'fries',hot:1,name:'เทนเดอร์ 5 ชิ้น',sub:'ไก่ทอดใหม่ + ดิป 1 รส',price:99,img:'TD',opts:['dip1']},
-  {id:'pc',cat:'fries',hot:1,name:'ไก่ป๊อป',sub:'ซอสซื้อแยก',price:59,img:'CP',opts:['pop']},
-  {id:'kr',cat:'rice',hot:1,name:'ข้าวไก่กะเพรา',sub:'ไก่เต็มชิ้น · ซอสกะเพรา',price:79,img:'KR',opts:[]},
-  {id:'rc',cat:'rice',hot:1,name:'ข้าวไก่สไปซี่',sub:'ไก่เต็มชิ้น · ซอสสไปซี่ · หอมแดง',price:79,img:'RC',tag:'ใหม่!',opts:[]},
-  {id:'sa',cat:'set',name:'ชุดกินเล่น',sub:'ฟรายราดซอส + โค้ก',price:79,img:'SA',tag:'SET',opts:['sauce1','size']},
-  {id:'sb',cat:'set',name:'ชุดมื้อเย็น',sub:'ข้าว + โค้ก',price:99,img:'SB',tag:'SET',opts:['rice']},
-  {id:'pb',cat:'set',hot:1,name:'PARTY BOX',sub:'กล่องแชร์หอ 3–4 คน',price:299,img:'PZ',tag:'แชร์',opts:['dip2']},
+  {id:'fl',cat:'fries',hot:1,name:'ฟรายโหลด',sub:'ฟราย + ซอสมิกซ์ได้ 3 รส · เลือกโหลดเอง',price:59,img:'NA',tag:'ใหม่!',opts:['fchk','veg','sauce3','size']},
+  {id:'rx',cat:'rice',hot:1,name:'ข้าวหน้าไก่',sub:'ไก่ทอดหั่นเต็มถ้วย · เลือกซอสราด',price:79,img:'KR',opts:['ricesauce','veg','xchk']},
+  {id:'pc',cat:'chicken',hot:1,name:'ไก่ป๊อป',sub:'ไก่หั่นพอดีคำ · ดิปซื้อแยก',price:59,img:'CP',opts:['pop']},
+  {id:'td',cat:'chicken',hot:1,name:'เทนเดอร์ 5 ชิ้น',sub:'ไก่ทอดใหม่ + ดิป 1 ถ้วย',price:99,img:'TD',opts:['dip1']},
   {id:'d_cheese',cat:'dip',name:'ดิปชีส',price:29,img:'D1',opts:[]},
   {id:'d_spicy',cat:'dip',name:'ดิปสไปซี่ชีส',price:29,img:'D2',opts:[]},
   {id:'d_tomyum',cat:'dip',name:'ดิปต้มยำชีส',price:29,img:'D3',opts:[]},
   {id:'d_mayo',cat:'dip',name:'ดิปซีฟู้ดมาโย',price:25,img:'D4',opts:[]},
   {id:'d_kaprao',cat:'dip',name:'ดิปกะเพรา',price:25,img:'D5',opts:[]},
   {id:'d_xo',cat:'dip',name:'ดิป XO',price:25,img:'D6',opts:[]},
-  {id:'d3',cat:'dip',name:'ดิป 3 ถ้วย',sub:'ชีส 1 + อื่น 2',price:69,img:'D1',opts:['dip3']},
   {id:'coke',cat:'drink',name:'โค้ก 16 oz',price:25,img:'CK',opts:[]},
   {id:'water',cat:'drink',name:'น้ำเปล่า',price:10,img:'WT',opts:[]},
 ];
