@@ -184,7 +184,7 @@ header{display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:
 
 <div class="app">
   <header>
-    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village · v12</small></div></div>
+    <div class="brand"><img id="logo" alt="" hidden><div><b>GAYJUNG!</b><small>หน้าร้าน U-Village · v13</small></div></div>
     <nav class="views">
       <a href="#sell" id="v-sell">ขาย</a>
       <a href="#orders" id="v-orders">ออเดอร์วันนี้</a>
@@ -2833,11 +2833,11 @@ async function receiptPNG(o){
 }
 /* ---------- Bluetooth printing via RawBT (Android) ---------- */
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
-function pngToEscPos(b64){
+function pngToEscPos(b64,kick){
   return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{
     const W=576, H=Math.round(im.height*W/im.width), c=document.createElement('canvas'); c.width=W; c.height=H;
     const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.drawImage(im,0,0,W,H);
-    const px=g.getImageData(0,0,W,H).data, bw=W/8, out=[0x1B,0x40];
+    const px=g.getImageData(0,0,W,H).data, bw=W/8, out=[0x1B,0x40]; if(kick) out.push(0x1B,0x70,0,25,250);
     for(let y0=0;y0<H;y0+=128){ const h=Math.min(128,H-y0); out.push(0x1D,0x76,0x30,0,bw&255,bw>>8,h&255,h>>8);
       for(let y=y0;y<y0+h;y++) for(let xb=0;xb<bw;xb++){ let b=0; for(let k=0;k<8;k++){ const i=((y*W)+xb*8+k)*4; if(px[i]*.3+px[i+1]*.59+px[i+2]*.11<160) b|=0x80>>k; } out.push(b); } }
     out.push(0x1B,0x64,4, 0x1D,0x56,66,0);
@@ -2846,7 +2846,7 @@ function pngToEscPos(b64){
 }
 async function printReceipt(o){
   const b64=await receiptPNG(o);
-  if(!mcp && IS_ANDROID){ const esc=await pngToEscPos(b64); location.href='intent:base64,'+esc+'#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'; return; }
+  if(!mcp && IS_ANDROID){ const esc=await pngToEscPos(b64,o.pay==='cash'); location.href='intent:base64,'+esc+'#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'; return; }
   if(!mcp){ const a=$('#printArea'); a.replaceChildren(el('img',{src:'data:image/png;base64,'+b64,alt:''})); await new Promise(r=>setTimeout(r,150)); window.print(); return; }
   await mcp.callTool('host:GAYJUNG_Printer','print_receipt',{image_base64:b64,copies:1},{cache:false});
 }
